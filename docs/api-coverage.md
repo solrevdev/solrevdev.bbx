@@ -88,9 +88,11 @@ things the documentation gets wrong turned up, and each is now handled:
 
 Two things could not be made to work and are recorded rather than hidden:
 
-- `pr conflicts`, `repo file-conflicts` and the workspace OIDC discovery
-  commands answer 403 "This resource does not support authentication using the
-  provided token". No scope changes that. `bbx pipeline oidc` used to be listed
+- The workspace OIDC discovery commands answer 403 "This resource does not
+  support authentication using the provided token". No scope changes that,
+  and it still held on 2026-12-15. `pr conflicts` and `repo file-conflicts`
+  failed the same way until Atlassian fixed them on 28 August 2026; both were
+  rerun against a throwaway repository on 2026-12-15 and listed the conflict. `bbx pipeline oidc` used to be listed
   alongside them and was a separate fault: it answered 404 "There is no API
   hosted at this URL", because the spec defines only the workspace form of that
   path. The command has been removed; it never appeared in the table below,

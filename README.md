@@ -475,10 +475,11 @@ bbx user ssh-keys list|view|add|delete
 > and still works.
 
 A few endpoints refuse an API token outright, answering **HTTP 403 "This
-resource does not support authentication using the provided token"**. `bbx pr
-conflicts`, `bbx repo file-conflicts` and the OIDC discovery commands are the
-ones we found. Nothing in `bbx` can work around it; it needs a different
-credential type.
+resource does not support authentication using the provided token"**. The
+workspace OIDC discovery commands (`bbx workspace pipelines oidc`) are the ones
+we know of. Nothing in `bbx` can work around it; it needs a different
+credential type. `bbx pr conflicts` and `bbx repo file-conflicts` used to fail
+the same way, until Atlassian fixed them in August 2026.
 
 ## Recipes
 
