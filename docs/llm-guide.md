@@ -174,7 +174,8 @@ they're available on `repo` / `pr` / `branch` / `commit`.
 `repo update` merges: anything you leave out keeps its value. There is no
 `repo deploy-keys update`: Bitbucket refuses to change a key's contents and
 refuses a body without them, so delete and re-add instead. `repo
-file-conflicts` answers 403 to an API token. `--permission none` is not
+file-conflicts` takes `source..destination` and lists each file with `path`,
+`scenario` and `message`. `--permission none` is not
 offered; use `remove`.
 
 ### 4.3 `bbx pr`
@@ -197,7 +198,7 @@ offered; use `remove`.
 | `request-changes <id>` / `unrequest-changes <id>` | `POST/DELETE .../request-changes` |
 | `commits <id>` | `GET .../commits` |
 | `diffstat <id>` | `GET .../pullrequests/{id}/diffstat` — per-file line counts, cheaper than the whole diff |
-| `conflicts <id>` | `GET .../pullrequests/{id}/conflicts` — answers 403 to an API token |
+| `conflicts <id>` | `GET .../pullrequests/{id}/conflicts` — each file with `path`, `scenario` and `message`; an empty list when the merge is clean |
 | `merge-status <id>` | `GET .../pullrequests/{id}/merge/task-status/{task-id}` — `--task-id` takes the `task_id` or the `task_status_url` that `merge` printed. `--wait` polls like `merge` does, with `--timeout`. Without `--wait` it prints Bitbucket's status (`PENDING` or `SUCCESS` with `merge_result`) and exits 0 |
 | `activity [<id>]` | `GET .../pullrequests/activity` with no ID, `.../pullrequests/{id}/activity` with one — `--limit` |
 | `comment-view <id>` | `GET .../comments/{comment-id}` — `--comment-id` |
@@ -570,9 +571,9 @@ bbx src write -w myworkspace -r myrepo \
   Bitbucket. The body is bubbled through verbatim after `"Error: "`.
 - **`Error: … This resource does not support authentication using the
   provided token`** — an HTTP 403 from an endpoint that refuses API tokens
-  outright. `pr conflicts`, `repo file-conflicts` and the OIDC discovery
-  commands are the ones we found. Do not retry; it needs a different
-  credential type.
+  outright. `workspace pipelines oidc config` and `keys` are the ones we know
+  of. Do not retry; it needs a different credential type. `pr conflicts` and
+  `repo file-conflicts` gave the same error until August 2026 and work now.
 - HTTP 429 / 5xx are NOT auto-retried in `bbx`. An agent should
   backoff and retry from its own loop.
 

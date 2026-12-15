@@ -7,6 +7,18 @@ so commit history is the source of truth for the fine grain.
 
 Versioning follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.6.1]
+
+### Changed
+
+- `pr conflicts` and `repo file-conflicts` work with an API token. The docs
+  said both answered 403 "This resource does not support authentication using
+  the provided token". That was true when we tested on 6 August 2026, and
+  Atlassian fixed it on 28 August. Both were rerun on 2026-12-15 against a
+  throwaway repository with a real conflict, and both listed it. No code
+  changed; the README, LLM guide and API coverage notes no longer warn about
+  them. The workspace OIDC discovery commands still answer 403.
+
 ## [1.6.0]
 
 ### Fixed

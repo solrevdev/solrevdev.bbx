@@ -156,9 +156,14 @@ rules below are; it is still the right place to start.
     rename control either, only view and delete. Do not add the verb back.
     Delete and re-add.
 20. **Some endpoints refuse an API token**, answering 403 "This resource does
-    not support authentication using the provided token". Pull request and file
-    conflicts and the *workspace* OIDC discovery endpoints are the ones found so
-    far. It is not a scope problem and no scope fixes it. Do not confuse this
+    not support authentication using the provided token". The *workspace* OIDC
+    discovery endpoints are the ones left; still 403 on 2026-12-15. It is not a
+    scope problem and no scope fixes it. Pull request and file conflicts used to
+    be on this list: `GET pullrequests/{id}/conflicts` redirected to
+    `file-conflicts`, which refused the token. Atlassian fixed it on 28 August
+    2026, and both commands listed a real conflict against a throwaway
+    repository on 2026-12-15, including a `feat/x..master` spec whose slash
+    `bbx` sends encoded. Retest before assuming another 403 is permanent. Do not confuse this
     with a path that does not exist: the repository-scoped
     `repositories/{ws}/{repo}/pipelines-config/identity/oidc/...` answers 404
     "There is no API hosted at this URL", because only the workspace form is
